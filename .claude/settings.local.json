@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter *)",
+      "Bash(dart *)",
+      "Bash(where sdkmanager *)",
+      "Bash([ -d \"$HOME/AppData/Local/Android/Sdk\" ])",
+      "Bash(where flutter *)",
+      "Bash(reg query *)",
+      "Bash(curl -sI \"https://dl.google.com/android/repository/commandlinetools-win-11076708_latest.zip\")",
+      "Bash(curl *)",
+      "Bash(unzip -l /tmp/cmdline-tools.zip)",
+      "Bash(mkdir -p \"C:/Users/zyz/AppData/Local/Android/Sdk/cmdline-tools/latest\")",
+      "Bash(unzip -o /tmp/cmdline-tools.zip -d \"C:/Users/zyz/AppData/Local/Android/Sdk/cmdline-tools/latest\")",
+      "Bash(mv cmdline-tools/* .)",
+      "Bash(rmdir cmdline-tools *)",
+      "Bash(C:/Users/zyz/AppData/Local/Android/Sdk/cmdline-tools/latest/bin/sdkmanager.bat *)",
+      "Bash(where java *)",
+      "Bash(D:/Code/JDK/bin/java *)",
+      "Bash(export JAVA_HOME=\"D:/Code/JDK\")",
+      "Bash(export ANDROID_HOME=\"C:/Users/zyz/AppData/Local/Android/Sdk\")",
+      "Bash(powershell *)"
+    ]
+  }
+}
