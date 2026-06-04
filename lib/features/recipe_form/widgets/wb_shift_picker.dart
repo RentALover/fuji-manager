@@ -95,6 +95,8 @@ class WbShiftPicker extends StatelessWidget {
                     final row = (index ~/ 19);
                     final bVal = 9 - row;
                     final rVal = col;
+                    final isCenter = rVal == 0 && bVal == 0;
+                    final isAxis = rVal == 0 || bVal == 0;
                     final selected = rVal == r && bVal == b;
                     return GestureDetector(
                       onTap: () => onChanged(rVal, bVal),
@@ -103,24 +105,32 @@ class WbShiftPicker extends StatelessWidget {
                           border: Border.all(
                             color: selected
                                 ? FujiColors.primary
-                                : FujiColors.border,
-                            width: selected ? 2 : 0.3,
+                                : isAxis
+                                    ? FujiColors.border
+                                    : const Color(0x08FFFFFF),
+                            width: selected ? 2 : (isAxis ? 0.5 : 0.2),
                           ),
                           color: _cellColor(rVal, bVal),
                         ),
-                        child: selected
+                        child: (selected || isCenter)
                             ? Center(
                                 child: Container(
-                                  width: 8,
-                                  height: 8,
+                                  width: isCenter ? 3 : 8,
+                                  height: isCenter ? 3 : 8,
                                   decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: (rVal.abs() < 3 && bVal.abs() < 3)
-                                          ? Colors.white
-                                          : Colors.black,
-                                      width: 1.5,
-                                    ),
+                                    shape: isCenter ? BoxShape.circle : BoxShape.circle,
+                                    color: isCenter
+                                        ? Colors.grey
+                                        : null,
+                                    border: isCenter
+                                        ? null
+                                        : Border.all(
+                                            color: (rVal.abs() < 3 &&
+                                                    bVal.abs() < 3)
+                                                ? Colors.white
+                                                : Colors.black,
+                                            width: 1.5,
+                                          ),
                                   ),
                                 ),
                               )

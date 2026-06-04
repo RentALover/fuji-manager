@@ -99,7 +99,7 @@ class _RecipeFormScreenState extends ConsumerState<RecipeFormScreen>
         title: Text(state.editingId != null ? '编辑配方' : '新建配方',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
         actions: [
           Padding(
@@ -128,7 +128,7 @@ class _RecipeFormScreenState extends ConsumerState<RecipeFormScreen>
               initialValue: state.name,
               style: GoogleFonts.notoSansSc(
                   color:
-                      isDark ? FujiColors.textPrimary : FujiColors.background,
+                      isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
                   fontSize: 15),
               decoration: const InputDecoration(
                 labelText: '配方名称 *',
@@ -141,7 +141,7 @@ class _RecipeFormScreenState extends ConsumerState<RecipeFormScreen>
               initialValue: state.cameraModel,
               style: GoogleFonts.notoSansSc(
                   color:
-                      isDark ? FujiColors.textPrimary : FujiColors.background,
+                      isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
                   fontSize: 15),
               decoration: const InputDecoration(
                 labelText: '相机型号',
@@ -359,7 +359,7 @@ class _RecipeFormScreenState extends ConsumerState<RecipeFormScreen>
               initialValue: state.notes,
               style: GoogleFonts.notoSansSc(
                   color:
-                      isDark ? FujiColors.textPrimary : FujiColors.background,
+                      isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
                   fontSize: 15,
                   height: 1.6),
               decoration: const InputDecoration(

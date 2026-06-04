@@ -53,7 +53,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
         title: Text('配方详情',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
         actions: [
           IconButton(
@@ -125,14 +125,20 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    recipe.name,
-                    style: GoogleFonts.dmSerifDisplay(
-                      fontSize: 28,
-                      height: 1.2,
-                      color: isDark
-                          ? FujiColors.textPrimary
-                          : FujiColors.background,
+                  Hero(
+                    tag: 'recipe_name_${recipe.id}',
+                    child: Material(
+                      type: MaterialType.transparency,
+                      child: Text(
+                        recipe.name,
+                        style: GoogleFonts.dmSerifDisplay(
+                          fontSize: 28,
+                          height: 1.2,
+                          color: isDark
+                              ? FujiColors.textPrimary
+                              : FujiColors.lightTextPrimary,
+                        ),
+                      ),
                     ),
                   ),
                   if (recipe.cameraModel.isNotEmpty) ...[
@@ -272,7 +278,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
                     height: 1.6,
                     color: isDark
                         ? FujiColors.textPrimary
-                        : FujiColors.background,
+                        : FujiColors.lightTextPrimary,
                   ),
                 ),
               ),
@@ -323,9 +329,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen>
             onPressed: () => Navigator.of(context).pop(false),
             child: const Text('取消'),
           ),
-          TextButton(
+          FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            style: TextButton.styleFrom(foregroundColor: FujiColors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: FujiColors.error,
+              foregroundColor: Colors.white,
+            ),
             child: const Text('删除'),
           ),
         ],
@@ -345,24 +354,7 @@ class _SimulationHero extends StatelessWidget {
 
   const _SimulationHero({required this.recipe, required this.isDark});
 
-  Color get _simColor {
-    switch (recipe.filmSimulation) {
-      case 'CLASSIC_CHROME':
-        return const Color(0xFF7BA0C0);
-      case 'CLASSIC_NEG':
-        return const Color(0xFF8BA888);
-      case 'VELVIA':
-        return const Color(0xFFD08878);
-      case 'ASTIA':
-        return const Color(0xFFC8A0B0);
-      case 'PROVIA':
-        return const Color(0xFF8BB8D0);
-      case 'ETERNA':
-        return const Color(0xFF8898B8);
-      default:
-        return FujiColors.primary;
-    }
-  }
+  Color get _simColor => FujiColors.simColor(recipe.filmSimulation);
 
   @override
   Widget build(BuildContext context) {
@@ -410,7 +402,7 @@ class _SimulationHero extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                       color: isDark
                           ? FujiColors.textPrimary
-                          : FujiColors.background)),
+                          : FujiColors.lightTextPrimary)),
             ],
           ),
         ],
@@ -477,7 +469,7 @@ class _TagsBlockState extends ConsumerState<_TagsBlock> {
                           decoration: BoxDecoration(
                             color: isDark
                                 ? FujiColors.primary.withAlpha(25)
-                                : const Color(0xFFF0E8D0),
+                                : FujiColors.lightInputFill,
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(
                                 color: FujiColors.primary.withAlpha(50),
@@ -564,7 +556,7 @@ class _SpringFavoriteButtonState extends State<_SpringFavoriteButton>
   }
 
   void _handleTap() {
-    _controller.reset();
+    _controller.value = 0.3;
     AppAnimations.springBounce(_controller);
     widget.onTap();
   }

@@ -24,7 +24,7 @@ class ParameterSection extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: FujiColors.border, width: 0.5),
-        color: isDark ? FujiColors.surface.withAlpha(180) : const Color(0xFFF5F0E6),
+        color: isDark ? FujiColors.surface.withAlpha(180) : FujiColors.lightSurface,
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

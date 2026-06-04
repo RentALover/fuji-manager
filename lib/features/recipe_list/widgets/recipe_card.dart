@@ -7,6 +7,7 @@ import '../../../data/database/database.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/constants/recipe_enums.dart';
 import '../../../core/animations/app_animations.dart';
+import '../../../widgets/shimmer_box.dart';
 import '../providers/recipe_list_provider.dart';
 
 class RecipeCard extends ConsumerWidget {
@@ -24,7 +25,7 @@ class RecipeCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final surface = isDark ? FujiColors.surface : const Color(0xFFF5F0E6);
+    final surface = isDark ? FujiColors.surface : FujiColors.lightSurface;
     final filmSim = _getSimInfo(recipe.filmSimulation);
 
     return Padding(
@@ -56,15 +57,21 @@ class RecipeCard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Expanded(
-                            child: Text(
-                              recipe.name,
-                              style: GoogleFonts.notoSansSc(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
-                                color: isDark
-                                    ? FujiColors.textPrimary
-                                    : FujiColors.background,
-                                height: 1.3,
+                            child: Hero(
+                              tag: 'recipe_name_${recipe.id}',
+                              child: Material(
+                                type: MaterialType.transparency,
+                                child: Text(
+                                  recipe.name,
+                                  style: GoogleFonts.notoSansSc(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: isDark
+                                        ? FujiColors.textPrimary
+                                        : FujiColors.lightTextPrimary,
+                                    height: 1.3,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -89,7 +96,7 @@ class RecipeCard extends ConsumerWidget {
                           _MetaBadge(
                             icon: Icons.movie_filter_outlined,
                             label: filmSim.shortLabel,
-                            color: _colorForSim(recipe.filmSimulation),
+                            color: FujiColors.simColor(recipe.filmSimulation),
                           ),
                         ],
                       ),
@@ -111,32 +118,6 @@ class RecipeCard extends ConsumerWidget {
       return _SimInfo(fs.shortLabel, fs.label);
     } catch (_) {
       return _SimInfo(name, name);
-    }
-  }
-
-  Color _colorForSim(String name) {
-    switch (name) {
-      case 'CLASSIC_CHROME':
-        return const Color(0xFF7BA0C0);
-      case 'CLASSIC_NEG':
-        return const Color(0xFF8BA888);
-      case 'REALA_ACE':
-        return const Color(0xFFC8A888);
-      case 'PROVIA':
-        return const Color(0xFF8BB8D0);
-      case 'VELVIA':
-        return const Color(0xFFD08878);
-      case 'ASTIA':
-        return const Color(0xFFC8A0B0);
-      case 'ETERNA':
-        return const Color(0xFF8898B8);
-      case 'ACROS':
-      case 'ACROS_YE':
-      case 'ACROS_R':
-      case 'ACROS_G':
-        return const Color(0xFF909090);
-      default:
-        return FujiColors.primary;
     }
   }
 }
@@ -175,14 +156,16 @@ class _ScaleOnPressState extends State<_ScaleOnPress>
 
   void _onTapDown(TapDownDetails d) {
     final sim = SpringSimulation(
-      AppAnimations.lightSpring, _controller.value, 0.97, 0.0,
+      const SpringDescription(mass: 0.6, stiffness: 500, damping: 20),
+      _controller.value, 0.96, 0.0,
     );
     _controller.animateWith(sim);
   }
 
   void _onTapUp(TapUpDetails d) {
     final sim = SpringSimulation(
-      AppAnimations.lightSpring, _controller.value, 1.0, 0.0,
+      const SpringDescription(mass: 0.6, stiffness: 500, damping: 22),
+      _controller.value, 1.0, 0.0,
     );
     _controller.animateWith(sim);
     widget.onTap();
@@ -190,7 +173,8 @@ class _ScaleOnPressState extends State<_ScaleOnPress>
 
   void _onTapCancel() {
     final sim = SpringSimulation(
-      AppAnimations.lightSpring, _controller.value, 1.0, 0.0,
+      const SpringDescription(mass: 0.6, stiffness: 500, damping: 22),
+      _controller.value, 1.0, 0.0,
     );
     _controller.animateWith(sim);
   }
@@ -323,6 +307,7 @@ class _TagsRow extends ConsumerStatefulWidget {
 
 class _TagsRowState extends ConsumerState<_TagsRow> {
   List<Tag> _tags = [];
+  bool _loading = true;
 
   @override
   void initState() {
@@ -339,11 +324,12 @@ class _TagsRowState extends ConsumerState<_TagsRow> {
   Future<void> _load() async {
     final repo = ref.read(tagRepositoryProvider);
     final result = await repo.getTagsForRecipe(widget.recipeId);
-    if (mounted) setState(() => _tags = result.map((t) => t.tag).toList());
+    if (mounted) setState(() { _tags = result.map((t) => t.tag).toList(); _loading = false; });
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_loading) return const TagShimmerRow();
     if (_tags.isEmpty) return const SizedBox.shrink();
 
     final displayTags = _tags.take(5).toList();
@@ -361,7 +347,7 @@ class _TagsRowState extends ConsumerState<_TagsRow> {
                 decoration: BoxDecoration(
                   color: widget.isDark
                       ? FujiColors.surface
-                      : const Color(0xFFE8E2D6),
+                      : FujiColors.lightTagBg,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(

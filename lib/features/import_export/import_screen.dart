@@ -66,14 +66,14 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bg = isDark ? FujiColors.surface : const Color(0xFFF5F0E6);
+    final bg = isDark ? FujiColors.surface : FujiColors.lightSurface;
 
     return Scaffold(
       appBar: AppBar(
         title: Text('导入配方',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
         actions: [
           if (_previewData != null)
@@ -109,12 +109,12 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                 const SizedBox(height: 20),
                 Text('粘贴配方 JSON 内容',
                     style: GoogleFonts.dmSerifDisplay(
-                        fontSize: 18, color: isDark ? FujiColors.textPrimary : FujiColors.background)),
+                        fontSize: 18, color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary)),
                 const SizedBox(height: 16),
                 TextField(
                   controller: _controller,
                   maxLines: 10,
-                  style: GoogleFonts.notoSansSc(fontSize: 14, color: isDark ? FujiColors.textPrimary : FujiColors.background),
+                  style: GoogleFonts.notoSansSc(fontSize: 14, color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary),
                   decoration: InputDecoration(
                     hintText: '将 JSON 文本粘贴到此处...',
                     hintStyle: GoogleFonts.notoSansSc(color: FujiColors.textMuted),
@@ -145,7 +145,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
               if (_previewData != null) ...[
                 Icon(Icons.check_circle_outline, size: 48, color: FujiColors.success),
                 const SizedBox(height: 16),
-                Text('配方预览', style: GoogleFonts.dmSerifDisplay(fontSize: 22, color: isDark ? FujiColors.textPrimary : FujiColors.background)),
+                Text('配方预览', style: GoogleFonts.dmSerifDisplay(fontSize: 22, color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary)),
                 const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(18),
@@ -157,7 +157,7 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(_previewData!.name, style: GoogleFonts.notoSansSc(fontSize: 17, fontWeight: FontWeight.w600, color: isDark ? FujiColors.textPrimary : FujiColors.background)),
+                      Text(_previewData!.name, style: GoogleFonts.notoSansSc(fontSize: 17, fontWeight: FontWeight.w600, color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary)),
                       if (_previewData!.cameraModel.isNotEmpty)
                         Text(_previewData!.cameraModel, style: GoogleFonts.notoSansSc(color: FujiColors.primary)),
                       const SizedBox(height: 8),

@@ -21,12 +21,8 @@ class EnumDropdownField<T extends Enum> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
-      initialValue: value,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
-      ),
+      value: value,
+      decoration: InputDecoration(labelText: label),
       items: [
         if (nullable)
           DropdownMenuItem<T>(

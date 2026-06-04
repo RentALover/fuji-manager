@@ -7,7 +7,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../data/database/database.dart';
 import '../../core/theme/theme.dart';
 import '../../core/constants/recipe_enums.dart';
-import '../../core/animations/app_animations.dart';
+import '../../widgets/staggered_card_item.dart';
 import 'widgets/recipe_card.dart';
 import 'providers/recipe_list_provider.dart';
 import 'providers/filter_provider.dart';
@@ -29,6 +29,12 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     super.dispose();
   }
 
+  Future<void> _onRefresh() async {
+    // Invalidate the recipe list provider to force a fresh data fetch
+    ref.invalidate(recipeListProvider);
+    await Future.delayed(const Duration(milliseconds: 300));
+  }
+
   @override
   Widget build(BuildContext context) {
     final recipesAsync = ref.watch(recipeListProvider);
@@ -36,13 +42,16 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      body: CustomScrollView(
-        slivers: [
+      body: RefreshIndicator(
+        onRefresh: _onRefresh,
+        color: FujiColors.primary,
+        child: CustomScrollView(
+          slivers: [
           SliverAppBar(
             floating: true,
             pinned: true,
             backgroundColor:
-                isDark ? FujiColors.background : const Color(0xFFFAF5EE),
+                isDark ? FujiColors.background : FujiColors.lightScaffold,
             title: _isSearching
                 ? TextField(
                     controller: _searchController,
@@ -50,7 +59,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
                     style: GoogleFonts.notoSansSc(
                       color: isDark
                           ? FujiColors.textPrimary
-                          : FujiColors.background,
+                          : FujiColors.lightTextPrimary,
                     ),
                     decoration: InputDecoration(
                       hintText: '搜索配方...',
@@ -67,7 +76,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
                       fontSize: 22,
                       color: isDark
                           ? FujiColors.textPrimary
-                          : FujiColors.background,
+                          : FujiColors.lightTextPrimary,
                     )),
             actions: [
               IconButton(
@@ -174,7 +183,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       final recipe = recipes[index];
-                      return _StaggeredCardItem(
+                      return StaggeredCardItem(
                         index: index,
                         child: Slidable(
                           key: ValueKey('slidable_${recipe.id}'),
@@ -221,6 +230,7 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
           ),
         ],
       ),
+      ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => context.push('/recipe/new'),
         child: const Icon(Icons.add, size: 28),
@@ -248,12 +258,15 @@ class _RecipeListScreenState extends ConsumerState<RecipeListScreen> {
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('取消'),
           ),
-          TextButton(
+          FilledButton(
             onPressed: () {
               ref.read(recipeRepositoryProvider).delete(recipe.id);
               Navigator.of(context).pop();
             },
-            style: TextButton.styleFrom(foregroundColor: FujiColors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: FujiColors.error,
+              foregroundColor: Colors.white,
+            ),
             child: const Text('删除'),
           ),
         ],
@@ -333,7 +346,7 @@ class _FilterSheet extends ConsumerWidget {
                           fontSize: 22,
                           color: isDark
                               ? FujiColors.textPrimary
-                              : FujiColors.background)),
+                              : FujiColors.lightTextPrimary)),
                   const Spacer(),
                   if (filter.hasActiveFilters)
                     TextButton(
@@ -351,9 +364,9 @@ class _FilterSheet extends ConsumerWidget {
                     style: GoogleFonts.notoSansSc(
                         color: isDark
                             ? FujiColors.textPrimary
-                            : FujiColors.background)),
+                            : FujiColors.lightTextPrimary)),
                 value: filter.onlyFavorites,
-                activeColor: FujiColors.favorite,
+                activeThumbColor: FujiColors.favorite,
                 onChanged: (_) => notifier.toggleFavorites(),
               ),
               const Divider(),
@@ -485,7 +498,7 @@ class _FilterDropdown<T> extends StatelessWidget {
             fontSize: 14,
             color: Theme.of(context).brightness == Brightness.dark
                 ? FujiColors.textPrimary
-                : FujiColors.background),
+                : FujiColors.lightTextPrimary),
         items: items
             .map((item) => DropdownMenuItem<T?>(
                   value: item.value,
@@ -494,70 +507,6 @@ class _FilterDropdown<T> extends StatelessWidget {
             .toList(),
         onChanged: onChanged,
       ),
-    );
-  }
-}
-
-class _StaggeredCardItem extends StatefulWidget {
-  final int index;
-  final Widget child;
-
-  const _StaggeredCardItem({required this.index, required this.child});
-
-  @override
-  State<_StaggeredCardItem> createState() => _StaggeredCardItemState();
-}
-
-class _StaggeredCardItemState extends State<_StaggeredCardItem>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _opacity;
-  late final Animation<Offset> _slide;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 600),
-    );
-    final delay = (widget.index * 35).clamp(0, 280);
-    _opacity = CurvedAnimation(
-      parent: _controller,
-      curve: Interval(delay / 600, (delay + 260) / 600,
-          curve: AppAnimations.iosEaseOut),
-    );
-    _slide = Tween<Offset>(
-      begin: const Offset(0, 0.04),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Interval(delay / 600, (delay + 300) / 600,
-          curve: AppAnimations.iosEaseOut),
-    ));
-    _controller.forward();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) {
-        return FadeTransition(
-          opacity: _opacity,
-          child: SlideTransition(
-            position: _slide,
-            child: child,
-          ),
-        );
-      },
-      child: widget.child,
     );
   }
 }

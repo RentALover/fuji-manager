@@ -19,7 +19,9 @@
       "Bash(D:/Code/JDK/bin/java *)",
       "Bash(export JAVA_HOME=\"D:/Code/JDK\")",
       "Bash(export ANDROID_HOME=\"C:/Users/zyz/AppData/Local/Android/Sdk\")",
-      "Bash(powershell *)"
+      "Bash(powershell *)",
+      "Bash(grep -n \"CustomScrollView\\\\|RefreshIndicator\\\\|\\);.*Scaffold\\\\|^    \\),$\" lib/features/recipe_list/recipe_list_screen.dart)",
+      "Bash(grep -n \"^\\\\s*],\\\\?$\" lib/features/recipe_list/recipe_list_screen.dart)"
     ]
   }
 }

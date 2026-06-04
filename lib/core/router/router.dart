@@ -128,6 +128,7 @@ Page _slideFromRight({required LocalKey key, required Widget child}) {
       );
     },
     transitionDuration: AppAnimations.pageTransition,
+    reverseTransitionDuration: const Duration(milliseconds: 400),
   );
 }
 
@@ -149,5 +150,6 @@ Page _slideFromBottom({required LocalKey key, required Widget child}) {
       );
     },
     transitionDuration: AppAnimations.pageTransition,
+    reverseTransitionDuration: const Duration(milliseconds: 400),
   );
 }

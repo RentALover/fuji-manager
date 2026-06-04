@@ -18,7 +18,7 @@ class SettingsScreen extends ConsumerWidget {
         title: Text('设置',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
       ),
       body: ListView(
@@ -44,7 +44,7 @@ class SettingsScreen extends ConsumerWidget {
                           ? FujiColors.primary
                           : (isDark
                               ? FujiColors.textPrimary
-                              : FujiColors.background),
+                              : FujiColors.lightTextPrimary),
                     ),
                   ),
                   trailing: currentTheme == mode
@@ -66,7 +66,7 @@ class SettingsScreen extends ConsumerWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: FujiColors.border, width: 0.5),
-                color: isDark ? FujiColors.surface : const Color(0xFFF5F0E6),
+                color: isDark ? FujiColors.surface : FujiColors.lightSurface,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,7 +76,7 @@ class SettingsScreen extends ConsumerWidget {
                         fontSize: 22,
                         color: isDark
                             ? FujiColors.textPrimary
-                            : FujiColors.background,
+                            : FujiColors.lightTextPrimary,
                       )),
                   const SizedBox(height: 8),
                   Text('v1.0.0',

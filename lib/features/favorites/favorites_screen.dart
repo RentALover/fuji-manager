@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/theme.dart';
+import '../../widgets/staggered_card_item.dart';
 import '../recipe_list/providers/recipe_list_provider.dart';
 import '../recipe_list/providers/favorite_recipes_provider.dart';
 import '../recipe_list/widgets/recipe_card.dart';
@@ -22,7 +23,7 @@ class FavoritesScreen extends ConsumerWidget {
         title: Text('收藏配方',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
       ),
       body: recipesAsync.when(
@@ -87,10 +88,13 @@ class FavoritesScreen extends ConsumerWidget {
                   ),
                 ],
               ),
-              child: RecipeCard(
-                recipe: recipes[index],
+              child: StaggeredCardItem(
                 index: index,
-                onTap: () => context.push('/recipe/${recipes[index].id}'),
+                child: RecipeCard(
+                  recipe: recipes[index],
+                  index: index,
+                  onTap: () => context.push('/recipe/${recipes[index].id}'),
+                ),
               ),
             ),
           );

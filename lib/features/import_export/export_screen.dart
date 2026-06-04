@@ -81,7 +81,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         title: Text('导出配方',
             style: GoogleFonts.dmSerifDisplay(
               fontSize: 20,
-              color: isDark ? FujiColors.textPrimary : FujiColors.background,
+              color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary,
             )),
       ),
       body: Padding(
@@ -102,7 +102,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
               Text('导出「${_recipe!.name}」',
                   style: GoogleFonts.dmSerifDisplay(
                       fontSize: 22,
-                      color: isDark ? FujiColors.textPrimary : FujiColors.background)),
+                      color: isDark ? FujiColors.textPrimary : FujiColors.lightTextPrimary)),
               const SizedBox(height: 12),
               Text('将配方导出为 JSON 文件\n可分享给其他用户或备份',
                   textAlign: TextAlign.center,

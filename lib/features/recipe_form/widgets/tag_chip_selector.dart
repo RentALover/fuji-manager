@@ -49,7 +49,7 @@ class TagChipSelector extends ConsumerWidget {
                                 color: selectedIds.contains(tag.id)
                                     ? isDark
                                         ? FujiColors.textPrimary
-                                        : FujiColors.background
+                                        : FujiColors.lightTextPrimary
                                     : isDark
                                         ? FujiColors.textSecondary
                                         : FujiColors.textMuted)),
@@ -57,7 +57,7 @@ class TagChipSelector extends ConsumerWidget {
                         onSelected: (_) => onToggle(tag.id),
                         selectedColor: FujiColors.primary.withAlpha(isDark ? 40 : 60),
                         backgroundColor:
-                            isDark ? FujiColors.surface : const Color(0xFFE8E2D6),
+                            isDark ? FujiColors.surface : FujiColors.lightTagBg,
                         side: BorderSide(
                             color: selectedIds.contains(tag.id)
                                 ? FujiColors.primary.withAlpha(80)
